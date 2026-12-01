@@ -2,75 +2,86 @@
 
 <img src="assets/logo.svg" alt="YOLO Soccer Track" width="600">
 
-<br/>
-<br/>
+# YOLO Soccer Track
 
-**足球赛事目标检测与跟踪系统**
+**基于 YOLOv12 / YOLOv8 的足球赛事实时目标检测与多目标跟踪系统**
 
-*IKCEST 2024 第十届百度&西安交大大数据竞赛 -- 初赛检测算法榜 TOP2*
+*2024 IKCEST 第十届百度 & 西安交大大数据竞赛 · 初赛检测算法榜 TOP 2*
 
-[![Python 3.8+](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
-[![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0+-red.svg)](https://pytorch.org/)
-[![YOLOv12](https://img.shields.io/badge/Ultralytics-YOLOv12-brightgreen.svg)](https://github.com/ultralytics/ultralytics)
-[![IKCEST 2024](https://img.shields.io/badge/IKCEST_2024-TOP_2-orange.svg)](https://nic.xjtu.edu.cn/info/1016/8675.htm)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Archived-lightgrey.svg)]()
+<p>
+  <img src="https://img.shields.io/badge/IKCEST_2024-TOP_2_(2.33606)-f97316?style=flat-square" alt="IKCEST 2024 TOP 2"/>
+  <a href="https://github.com/ultralytics/ultralytics"><img src="https://img.shields.io/badge/Ultralytics-YOLOv12_%2F_YOLOv8-16a34a?style=flat-square" alt="Ultralytics YOLO"/></a>
+  <a href="https://pytorch.org/"><img src="https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch"/></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.8%2B-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-eab308?style=flat-square" alt="License: MIT"/></a>
+  <img src="https://img.shields.io/badge/Status-Archived-64748b?style=flat-square" alt="Archived"/>
+</p>
+
+<p>
+  <strong>简体中文</strong> | <a href="README_EN.md">English</a>
+</p>
+
+<p>
+  <a href="#竞赛成绩与效果展示">成绩与展示</a> ·
+  <a href="#核心特性与系统流程">系统流程</a> ·
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#配置参数与-api">参数与 API</a> ·
+  <a href="#项目结构">项目结构</a>
+</p>
 
 </div>
 
 ---
 
-> **此仓库已归档，不再维护。** 本项目为 IKCEST 挑战赛参赛作品及毕业设计，仅供参考。
+> [!NOTE]
+> 本仓库为 IKCEST 2024 竞赛参赛作品及毕业设计归档，已停止功能更新，保留完整代码与流程作为足球视频多目标跟踪学习参考。
 
-## 概述
+## 竞赛成绩与效果展示
 
-基于 YOLOv12 的足球比赛实时目标检测与跟踪系统。可识别并追踪视频中的球员、裁判和足球等目标，提供从数据处理、模型训练到推理部署的全流程解决方案。
+针对足球赛事视频中的球员、裁判与足球目标，提供从 **多线程数据转换 → 多版本 YOLO / RT-DETR 训练 → ID 持久化跟踪 → Gradio 交互式演示** 的全流程方案。
 
-![比赛照片](Public/show.png)
+<div align="center">
+  <img src="Public/show.png" alt="足球赛事目标检测与跟踪效果展示" width="90%"/>
+</div>
 
-### 竞赛成绩
+### 2024 IKCEST 国际大数据竞赛（百度 & 西安交大）
 
-**2024 IKCEST 第六届"一带一路"国际大数据竞赛暨第十届百度&西安交大大数据竞赛**
+| 团队 | 综合总分 | IDF1 | HOTA | MOTA | 榜单位次 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Tang 的团队** | **2.33606** | **0.76845** | **0.69111** | **0.87649** | **初赛检测算法榜 TOP 2** |
 
-| 团队 | 总分 | IDF1 | HOTA | MOTA |
-|:---|:---|:---|:---|:---|
-| Tang 的团队 | 2.33606 | 0.76845 | 0.69111 | 0.87649 |
-
-[比赛官网](https://aistudio.baidu.com/competition/detail/1196/0/leaderboard) (百度 AI Studio)
-
-### 功能特性
-
-- **多模型支持** -- 集成 YOLOv8/v10/v11/v12 和 RT-DETR 等多种目标检测模型
-- **实时跟踪** -- 对足球场景目标进行准确的检测与 ID 持久化跟踪
-- **Web 界面** -- 基于 Gradio 的交互式界面，支持视频上传和摄像头实时检测
-- **多线程处理** -- 高效的并行数据处理流程
+🔗 [赛事官网与排行榜（百度 AI Studio）](https://aistudio.baidu.com/competition/detail/1196/0/leaderboard) · [西交大赛事报道](https://nic.xjtu.edu.cn/info/1016/8675.htm)
 
 ---
 
-## 技术栈
+## 核心特性与系统流程
 
-| 组件 | 用途 |
-|:---|:---|
-| PyTorch 2.x | 深度学习框架 |
-| YOLOv12 / YOLOv8 / RT-DETR | 目标检测模型 |
-| OpenCV 4.x | 视觉处理 |
-| Gradio | Web 用户界面 |
-| Pandas / NumPy | 数据处理 |
+```mermaid
+flowchart LR
+    A["原始足球比赛视频<br/>raw_data/"] --> B["多线程数据预处理<br/>data_processor.py"]
+    B --> C["多模型训练<br/>train_model.py<br/>YOLOv12 / v8 / v10 / v11 / RT-DETR"]
+    C --> D["视频推理与 ID 追踪<br/>inference.py"]
+    C --> E["Gradio Web 实时交互<br/>user_interface.py"]
+```
+
+- **多模型兼容**：内置对 `YOLOv12n`（主模型）、`YOLOv8n`、`YOLO11n`、`YOLOv10x` 与 `RT-DETR-x` 的支持（详见 [`models/README.md`](models/README.md)）。
+- **实时持久化跟踪**：基于 Ultralytics `track(persist=True)` 保持球员/裁判/足球跨帧 ID 稳定。
+- **开箱即用 Web UI**：`Gradio` 交互界面支持本地视频上传与摄像头实时检测。
+- **多线程预处理**：按 CPU 核心数并行完成原始标注向 YOLO 格式转换。
 
 ---
 
-## 使用方法
+## 快速开始
 
 ### 环境要求
 
-| 要求 | 说明 |
-|:---|:---|
+| 要求 | 推荐配置 |
+| :--- | :--- |
 | Python | >= 3.8 |
-| CUDA | >= 11.7 (GPU 加速推荐) |
-| RAM | >= 8GB |
-| GPU | >= 4GB 显存 (推荐 RTX 系列) |
+| CUDA / GPU | >= 11.7，显存 >= 4GB（推荐 RTX 系列） |
+| 内存 | >= 8GB |
 
-### 安装
+### 安装与运行
 
 ```bash
 git clone https://github.com/Past-Tang/YOLO-Soccer-Track.git
@@ -78,104 +89,91 @@ cd YOLO-Soccer-Track
 pip install -r requirements.txt
 ```
 
-### 数据处理
-
-将原始足球视频数据转换为 YOLO 训练格式：
+按需运行各环节脚本（运行前请先检查脚本内的本地数据集与权重路径）：
 
 ```bash
+# 1. 将原始数据转换为 YOLO 格式
 python data_processor.py
-```
 
-### 模型训练
-
-```bash
+# 2. 训练模型（默认加载 YOLOv12n，imgsz=1024, epochs=50）
 python train_model.py
-```
 
-### 视频推理
-
-```bash
+# 3. 批量视频检测与跟踪推理
 python inference.py
-```
 
-### 启动 Web 界面
-
-```bash
+# 4. 启动 Gradio 交互式 Web 界面
 python user_interface.py
 ```
 
 ---
 
-## 项目结构
+## 配置参数与 API
 
-```
-YOLO-Soccer-Track/
-├── data_processor.py        # 数据预处理
-├── train_model.py           # 模型训练
-├── inference.py             # 视频推理
-├── user_interface.py        # Gradio Web 界面
-├── requirements.txt         # 依赖
-├── models/                  # 模型权重
-│   └── model_yolov12n.pt   # YOLOv12 nano
-├── raw_data/                # 原始数据
-├── processed_data/          # 处理后数据
-└── IKCEST_initial/          # 比赛初始文件
-```
-
----
-
-## 配置参数
-
-### 数据处理
-
-| 参数 | 默认值 | 说明 |
-|:---|:---|:---|
-| `train_ratio` | 0.8 | 训练集/验证集比例 |
-| 线程数 | CPU 核心数 | 并行处理线程 |
-
-### 模型训练
-
-| 参数 | 默认值 | 说明 |
-|:---|:---|:---|
-| `batch` | - | 批处理大小（按 GPU 显存调整） |
-| `imgsz` | 1024 | 输入图像尺寸 |
-| `epochs` | 50 | 训练轮数 |
-
-### 推理
-
-| 参数 | 默认值 | 说明 |
-|:---|:---|:---|
-| `conf` | 0.25 | 置信度阈值 |
-| `persist` | True | ID 持久化跟踪 |
-
----
-
-## API 示例
+### 最小 Python API 示例
 
 ```python
 from ultralytics import YOLO
 
-model = YOLO('models/model_yolov12n.pt')
+model = YOLO("models/model_yolov12n.pt")
 
-# 目标检测
+# 单帧目标检测
 results = model.predict(frame, conf=0.25)
 
-# 目标跟踪（带 ID 持久化）
+# 视频多目标跟踪（带 ID 持久化）
 results = model.track(frame, persist=True, conf=0.25)
+```
+
+<details>
+<summary><b>展开查看：各模块默认配置参数表</b></summary>
+
+#### 数据处理 (`data_processor.py`)
+| 参数 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `train_ratio` | `0.8` | 训练集 / 验证集划分比例 |
+| 线程数 | CPU 核心数 | 并行处理线程 |
+
+#### 模型训练 (`train_model.py`)
+| 参数 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `imgsz` | `1024` | 输入图像分辨率 |
+| `epochs` | `50` | 训练轮数 |
+| `batch` | 按显存调整 | 批大小 |
+
+#### 推理跟踪 (`inference.py`)
+| 参数 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `conf` | `0.25` | 置信度阈值 |
+| `persist` | `True` | 跨帧 ID 持久化跟踪 |
+
+</details>
+
+---
+
+## 项目结构
+
+```text
+YOLO-Soccer-Track/
+├── data_processor.py        # 多线程数据预处理
+├── train_model.py           # YOLOv12 模型训练脚本
+├── inference.py             # 测试视频批量检测与跟踪
+├── user_interface.py        # Gradio 交互式 Web 界面
+├── models/                  # 模型权重与选型说明
+├── raw_data/                # 原始数据集目录
+├── processed_data/          # YOLO 格式处理后数据
+├── IKCEST_initial/          # 竞赛初始框架文件
+├── Public/                  # 效果截图与赛场纪念照
+└── requirements.txt         # Python 依赖
 ```
 
 ---
 
-## 致谢
+## 致谢与许可
 
-- [Ultralytics](https://github.com/ultralytics/ultralytics) -- YOLO 系列模型
-- IKCEST 挑战赛组委会 -- 数据集与比赛平台
-- 百度与西安交通大学 -- 联合举办大数据竞赛
+- [Ultralytics](https://github.com/ultralytics/ultralytics) — YOLO 检测与跟踪框架
+- IKCEST 挑战赛组委会、百度与西安交通大学 — 数据集与竞赛平台
 
----
+本项目基于 [MIT License](LICENSE) 开源，仅供技术学习与研究参考。
 
-## 免责声明
-
-本项目采用 MIT 许可证。此项目为竞赛参赛作品，现已归档，不再维护。
-
-![比赛照片](Public/DSC4265.JPG)
+<div align="center">
+  <img src="Public/DSC4265.JPG" alt="2024 IKCEST 比赛现场" width="85%"/>
+</div>
